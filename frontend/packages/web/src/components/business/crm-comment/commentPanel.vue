@@ -72,7 +72,6 @@
       />
 
       <CommentList
-        v-if="props.comments.length"
         :active-editor="props.readonly ? null : listActiveEditor"
         :comments="props.comments"
         :submit-loading="props.submitLoading"
@@ -87,14 +86,13 @@
         @edit-submit="handleEditSubmit"
         @cancel-editor="closeEditor"
       />
-      <n-empty v-else :description="t('common.noData')" />
       <div v-if="props.hasMore" ref="reachBottomTriggerRef" class="crm-comment__reach-bottom-trigger"></div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { NButton, NDivider, NEmpty } from 'naive-ui';
+  import { NButton, NDivider } from 'naive-ui';
 
   import { useI18n } from '@lib/shared/hooks/useI18n';
   import { formatBadgeCount } from '@lib/shared/method';
